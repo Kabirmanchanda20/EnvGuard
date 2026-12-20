@@ -6,18 +6,22 @@
     <title>EnvGuard — Reversible Local Secret Redactor for AI Tools</title>
     <style>
       :root {
-        --bg: #070d19;
-        --surface: #0f172a;
-        --border: #1e293b;
+        --bg: #090d16;
+        --surface: #111827;
+        --border: rgba(148, 163, 184, 0.16);
         --text: #f8fafc;
-        --muted: #94a3b8;
+        --muted: #8b9bb4;
         --emerald: #10b981;
         --teal: #14b8a6;
+        --indigo: #6366f1;
         --sky: #38bdf8;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
-        background: radial-gradient(circle at 80% 0%, rgba(16, 185, 129, 0.14), transparent 40%), var(--bg);
+        background:
+          radial-gradient(ellipse 80% 45% at 15% 0%, rgba(99, 102, 241, 0.2), transparent 55%),
+          radial-gradient(ellipse 70% 40% at 88% 0%, rgba(16, 185, 129, 0.16), transparent 50%),
+          var(--bg);
         color: var(--text);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
         line-height: 1.55;
@@ -129,7 +133,7 @@ Contact: cto@acme-corp.io | +91 9876543210</textarea>
             <ul>
               <li>All built-in secret &amp; PII detectors</li>
               <li>Auto-Shield paste &amp; Ctrl+Shift+E shortcut</li>
-              <li>Reversible local vault + 1-click restore</li>
+              <li>Reversible local vault + 24h Auto-Wipe TTL</li>
               <li>Up to 5 custom client terms</li>
             </ul>
             <a href="#demo" class="btn btn-secondary">Start Free</a>
@@ -139,10 +143,10 @@ Contact: cto@acme-corp.io | +91 9876543210</textarea>
             <div class="price">$3 <small>/ month · or $29/yr</small></div>
             <p style="color:var(--muted);font-size:13px;">Students, freelancers &amp; power users</p>
             <ul>
-              <li>Unlimited custom terms &amp; ReDoS-safe regex</li>
+              <li>Up to 200 custom terms &amp; ReDoS-safe regex</li>
               <li>Named project vaults (per client/course)</li>
-              <li>Auto-Wipe Vault TTL (24h / 7d / Off)</li>
               <li>AES-256-GCM encrypted backup &amp; restore</li>
+              <li>Priority rule updates &amp; support</li>
             </ul>
             <a href="#pricing" class="btn btn-primary">Get Pro ($3/mo)</a>
           </div>
