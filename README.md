@@ -9,6 +9,15 @@ Mask API keys, database URLs, JWTs, `.env` values, emails, phone numbers, and cu
 
 ---
 
+## Download & Install Free (Chrome / Edge / Brave / Arc)
+
+1. Grab the latest ZIP from [**Releases**](https://github.com/Kabirmanchanda20/EnvGuard/releases/latest) and **unzip** it.
+2. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
+3. Enable **Developer mode** (top-right toggle).
+4. Click **Load unpacked** → select the unzipped folder (the one containing `manifest.json`).
+
+---
+
 ## Quick Start (Build & Test)
 
 ```powershell
