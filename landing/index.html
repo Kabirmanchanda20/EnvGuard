@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EnvGuard — Reversible Local Secret Redactor for AI Tools</title>
+    <style>
+      :root {
+        --bg: #070d19;
+        --surface: #0f172a;
+        --border: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --emerald: #10b981;
+        --teal: #14b8a6;
+        --sky: #38bdf8;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: radial-gradient(circle at 80% 0%, rgba(16, 185, 129, 0.14), transparent 40%), var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 20px 72px; }
+      nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 58px; }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+      .brand span { color: var(--emerald); }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px; color: #99f6e4;
+        background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(20, 184, 166, 0.35);
+        padding: 5px 12px; border-radius: 999px;
+      }
+      h1 {
+        font-size: clamp(34px, 5vw, 54px); font-weight: 800; letter-spacing: -1.6px;
+        line-height: 1.08; margin: 18px 0 18px; max-width: 780px;
+      }
+      h1 em {
+        font-style: normal;
+        background: linear-gradient(90deg, var(--emerald), var(--teal), var(--sky));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .lead { color: var(--muted); font-size: 18px; max-width: 650px; margin-bottom: 28px; }
+      .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 56px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 14px;
+        text-decoration: none; cursor: pointer; border: none;
+      }
+      .btn-primary { background: linear-gradient(135deg, var(--emerald), var(--teal)); color: #052e16; }
+      .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+      .demo-card {
+        background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+        padding: 22px; margin-bottom: 64px;
+      }
+      .demo-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+      .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 720px) { .demo-grid { grid-template-columns: 1fr; } }
+      textarea {
+        width: 100%; height: 150px; background: #070d19; color: var(--text);
+        border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; resize: vertical;
+      }
+      textarea[readonly] { color: #6ee7b7; }
+      .demo-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+      .status { font-family: ui-monospace, monospace; font-size: 12px; color: #6ee7b7; }
+
+      h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 20px; }
+      .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 64px; }
+      @media (max-width: 780px) { .pricing { grid-template-columns: 1fr; } }
+      .tier {
+        background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+        display: flex; flex-direction: column;
+      }
+      .tier.featured { border-color: var(--emerald); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25); }
+      .price { font-size: 34px; font-weight: 800; margin: 8px 0 4px; }
+      .price small { font-size: 14px; font-weight: 500; color: var(--muted); }
+      .tier ul { list-style: none; margin: 16px 0 22px; flex: 1; display: flex; flex-direction: column; gap: 8px; color: #cbd5e1; font-size: 13.5px; }
+      .tier li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
+      footer { border-top: 1px solid var(--border); padding-top: 22px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav>
+        <div class="brand">Env<span>Guard</span></div>
+        <div class="pill">100% LOCAL · ZERO SERVER LOGS</div>
+      </nav>
+
+      <div class="pill">FOR DEVS, AGENCIES &amp; FOUNDERS USING AI</div>
+      <h1>Paste logs into ChatGPT without <em>leaking a single secret.</em></h1>
+      <p class="lead">
+        EnvGuard masks API keys, database URLs, JWTs, emails, and client names <strong>locally inside Chrome</strong> — then restores the real values inside the AI's reply in <strong>one click</strong>.
+      </p>
+      <div class="cta-row">
+        <a href="#pricing" class="btn btn-primary">Add to Chrome — Free</a>
+        <a href="#demo" class="btn btn-secondary">Try Live Round-Trip Demo</a>
+      </div>
+
+      <section id="demo" class="demo-card">
+        <div class="demo-head">
+          <strong>Interactive Round-Trip Demo (runs right here in your browser)</strong>
+          <span class="status" id="demo-status">Zero bytes sent over the network.</span>
+        </div>
+        <div class="demo-grid">
+          <textarea id="raw">Client: Acme Corp
+DATABASE_URL=postgresql://admin:Sup3rSecret99@db.acme.internal:5432/prod
+OPENAI_API_KEY=sk-proj-aBcDeFgHiJkLmNoPqRsTuVwXyZ012345
+Contact: cto@acme-corp.io | +91 9876543210</textarea>
+          <textarea id="out" readonly placeholder="Click Redact Locally to test..."></textarea>
+        </div>
+        <div class="demo-actions">
+          <button class="btn btn-primary" id="btn-redact" type="button">1. Redact Locally</button>
+          <button class="btn btn-secondary" id="btn-restore" type="button">2. Restore Real Values</button>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Simple, founder-friendly pricing</h2>
+        <div class="pricing">
+          <div class="tier">
+            <h3>Free</h3>
+            <div class="price">$0 <small>/ forever</small></div>
+            <p style="color:var(--muted);font-size:13px;">Solo developers &amp; privacy-first builders</p>
+            <ul>
+              <li>All built-in secret &amp; PII detectors</li>
+              <li>Reversible local vault + 1-click restore</li>
+              <li>Up to 5 custom client terms</li>
+              <li>100% offline — zero cloud sync</li>
+            </ul>
+            <a href="#demo" class="btn btn-secondary">Start Free</a>
+          </div>
+          <div class="tier featured">
+            <h3>Pro</h3>
+            <div class="price">$12 <small>/ month</small></div>
+            <p style="color:var(--muted);font-size:13px;">Freelancers, consultants &amp; power users</p>
+            <ul>
+              <li>Unlimited custom client &amp; regex rules</li>
+              <li>Auto-Shield paste on ChatGPT, Claude, Gemini &amp; GitHub</li>
+              <li>Named project vaults &amp; instant switching</li>
+              <li>Encrypted export/import rulepacks</li>
+            </ul>
+            <a href="#pricing" class="btn btn-primary">Get Pro (Dodo Checkout)</a>
+          </div>
+          <div class="tier">
+            <h3>Startup Team</h3>
+            <div class="price">$99 <small>/ year · up to 10 seats</small></div>
+            <p style="color:var(--muted);font-size:13px;">Engineering teams &amp; client agencies</p>
+            <ul>
+              <li>Shared signed company redaction policy</li>
+              <li>Mandatory leak-block mode before paste</li>
+              <li>Local-only compliance summary export</li>
+              <li>Priority support &amp; custom detectors</li>
+            </ul>
+            <a href="#pricing" class="btn btn-secondary">Get Team License</a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>EnvGuard — built for people who care about what leaves their laptop.</span>
+        <span>Zero telemetry · Manifest V3 · <a href="./privacy.html" style="color:#5eead4;text-decoration:none;">Privacy Policy</a></span>
+      </footer>
+    </div>
+
+    <script>
+      const vault = {};
+      const rules = [
+        ['DB_URL', /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|rediss?):\/\/[^\s"'`<>)\]]+/gi],
+        ['OPENAI_KEY', /\bsk-(?:proj-|svcacct-)?[a-zA-Z0-9_-]{20,}\b/g],
+        ['EMAIL', /\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b/g],
+        ['PHONE', /\+91[\s.-]?\d{10}\b/g],
+        ['CLIENT', /\bAcme Corp\b/g],
+      ];
+      const rawEl = document.getElementById('raw');
+      const outEl = document.getElementById('out');
+      const statusEl = document.getElementById('demo-status');
+
+      document.getElementById('btn-redact').addEventListener('click', () => {
+        let text = rawEl.value;
+        let count = 0;
+        for (const [prefix, re] of rules) {
+          let i = 1;
+          text = text.replace(re, (m) => {
+            const existing = Object.keys(vault).find((k) => vault[k] === m);
+            const tok = existing || `[${prefix}_${i++}]`;
+            vault[tok] = m;
+            count++;
+            return tok;
+          });
+        }
+        outEl.value = text;
+        statusEl.textContent = `Masked ${count} secrets locally — safe to paste into AI!`;
+      });
+
+      document.getElementById('btn-restore').addEventListener('click', () => {
+        let text = outEl.value || rawEl.value;
+        let count = 0;
+        for (const tok of Object.keys(vault).sort((a, b) => b.length - a.length)) {
+          if (text.includes(tok)) {
+            text = text.replaceAll(tok, () => vault[tok]);
+            count++;
+          }
+        }
+        outEl.value = text;
+        statusEl.textContent = count > 0 ? `Restored ${count} real values locally.` : 'Click Redact Locally first.';
+      });
+    </script>
+  </body>
+</html>

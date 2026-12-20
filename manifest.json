@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "EnvGuard — Reversible AI Secret Redactor",
+  "short_name": "EnvGuard",
+  "version": "1.2.0",
+  "description": "100% local round-trip redactor: mask API keys, DB URLs, JWTs & PII before pasting into AI tools — restore real values in 1 click.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "clipboardWrite",
+    "alarms"
+  ],
+  "commands": {
+    "redact-active-selection": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+E",
+        "mac": "Command+Shift+E"
+      },
+      "description": "EnvGuard: Redact selected text & copy safely"
+    }
+  },
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://www.perplexity.ai/*",
+    "https://github.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "EnvGuard — Local Secret Redactor",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://www.perplexity.ai/*",
+        "https://github.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

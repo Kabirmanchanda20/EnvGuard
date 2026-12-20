@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — EnvGuard</title>
+    <style>
+      body {
+        background: #070d19;
+        color: #e2e8f0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+        line-height: 1.65;
+        margin: 0;
+        padding: 40px 20px 80px;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; }
+      h1 { font-size: 32px; color: #f8fafc; margin-bottom: 6px; }
+      h2 { font-size: 20px; color: #6ee7b7; margin-top: 28px; margin-bottom: 8px; }
+      p, li { color: #cbd5e1; font-size: 15px; }
+      ul { padding-left: 20px; }
+      .meta { color: #94a3b8; font-size: 13px; margin-bottom: 28px; }
+      .card {
+        background: #0f172a;
+        border: 1px solid #1e293b;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin: 20px 0;
+      }
+      a { color: #5eead4; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Privacy Policy — EnvGuard</h1>
+      <div class="meta">Last updated: December 20, 2026</div>
+
+      <div class="card">
+        <strong>TL;DR:</strong> EnvGuard performs <strong>100% of secret detection, redaction, and restoration locally inside your browser</strong>. Your pasted text, API keys, passwords, logs, custom terms, and vault entries never leave your device and are never transmitted to EnvGuard servers or third parties.
+      </div>
+
+      <h2>1. Data Processing &amp; Local Storage</h2>
+      <p>EnvGuard stores the following strictly inside your browser using <code>chrome.storage.local</code>:</p>
+      <ul>
+        <li>Your redaction settings (enabled categories, custom terms, custom regex rules, Auto-Shield toggle, vault TTL).</li>
+        <li>Your active session vault mapping placeholders (e.g. <code>[OPENAI_KEY_1]</code>) to original values so you can restore AI replies locally.</li>
+        <li>Local aggregate counters (total secrets masked and restored).</li>
+      </ul>
+      <p>You can wipe the vault at any time via <strong>Vault → Clear vault</strong> or enable automatic expiration (default: <strong>24 hours</strong>).</p>
+
+      <h2>2. Website Access</h2>
+      <p>EnvGuard only runs on supported AI and developer sites declared in the manifest (<code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code>, <code>gemini.google.com</code>, <code>www.perplexity.ai</code>, and <code>github.com</code>) to enable optional paste protection, selection shortcuts (<code>Ctrl+Shift+E</code>), and 1-click reply restoration. It does not track browsing history, inject ads, or collect analytics.</p>
+
+      <h2>3. Optional Pro / Team License Verification</h2>
+      <p>If you choose to upgrade to Pro or Team, payments are processed by our Merchant of Record (Dodo Payments). Only when you explicitly click <strong>Activate</strong> does EnvGuard send the license key over HTTPS to your configured license verification endpoint to check subscription status. No prompt content, vault data, or browsing data is ever included.</p>
+
+      <h2>4. Encrypted Backups</h2>
+      <p>Optional Pro/Team backup exports are encrypted locally using the Web Crypto API (<code>PBKDF2-SHA256</code> with 250,000 iterations + <code>AES-256-GCM</code>). EnvGuard never receives your passphrase or backup file.</p>
+
+      <h2>5. Data Selling &amp; Limited Use</h2>
+      <p>EnvGuard does <strong>not</strong> sell, rent, share, or transfer user data to third parties for advertising, creditworthiness, or any purpose unrelated to the extension's single purpose.</p>
+
+      <h2>6. Contact</h2>
+      <p>Questions or privacy requests: <a href="mailto:kabirmanchanda20@gmail.com">kabirmanchanda20@gmail.com</a></p>
+      <p><a href="./index.html">← Back to EnvGuard</a></p>
+    </div>
+  </body>
+</html>

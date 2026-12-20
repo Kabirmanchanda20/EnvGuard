@@ -1,0 +1,20 @@
+{
+  "name": "envguard",
+  "version": "1.2.0",
+  "private": true,
+  "description": "EnvGuard — Reversible local secret & PII redactor for AI tools (ChatGPT, Claude, Gemini, Slack, GitHub).",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/core/redactor.test.ts src/core/security.test.ts server/server.test.ts",
+    "pack": "npm run build && node scripts/pack-cws.mjs",
+    "server": "node server/server.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.320",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}

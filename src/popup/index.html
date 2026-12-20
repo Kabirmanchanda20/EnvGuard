@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EnvGuard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="EnvGuard" class="logo" />
+        <div>
+          <div class="title">EnvGuard <span id="plan-badge" class="plan-badge">FREE</span></div>
+          <div class="subtitle">100% local · zero network calls</div>
+        </div>
+      </div>
+      <div class="stat-pill" id="header-stat">0 masked</div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="shield" role="tab" aria-selected="true">Shield</button>
+      <button class="tab" data-tab="vault" role="tab" aria-selected="false">Vault <span id="vault-count" class="count">0</span></button>
+      <button class="tab" data-tab="rules" role="tab" aria-selected="false">Rules</button>
+      <button class="tab" data-tab="pro" role="tab" aria-selected="false">Pro</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: SHIELD -->
+      <section id="tab-shield" class="panel active">
+        <div class="label-row">
+          <label for="input-text">Raw snippet or AI reply</label>
+          <button id="btn-demo" class="link-btn" type="button">Load demo .env</button>
+        </div>
+        <textarea id="input-text" rows="5" placeholder="Paste logs, .env, SQL, or an AI reply containing [TOKEN_1]..."></textarea>
+
+        <div id="live-chips" class="chips"></div>
+
+        <div class="actions">
+          <button id="btn-redact" class="btn primary" type="button">Redact &amp; Copy</button>
+          <button id="btn-restore" class="btn secondary" type="button">Restore &amp; Copy</button>
+        </div>
+
+        <div class="label-row out-label">
+          <label for="output-text">Result</label>
+          <button id="btn-copy-out" class="link-btn" type="button">Copy output</button>
+        </div>
+        <textarea id="output-text" rows="5" readonly placeholder="Safe redacted or restored text appears here..."></textarea>
+
+        <div id="toast" class="toast" aria-live="polite"></div>
+      </section>
+
+      <!-- TAB 2: VAULT -->
+      <section id="tab-vault" class="panel">
+        <div class="vault-switcher">
+          <select id="vault-select" aria-label="Active project vault"></select>
+          <input id="new-vault-name" type="text" placeholder="new-client" />
+          <button id="btn-add-vault" class="btn small secondary" type="button">Add</button>
+        </div>
+        <div class="vault-head">
+          <span class="muted">Active local session tokens</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <select id="vault-ttl" aria-label="Vault auto-wipe TTL" style="width:auto;padding:3px 6px;font-size:10px;">
+              <option value="24">Auto-wipe: 24h</option>
+              <option value="168">Auto-wipe: 7d</option>
+              <option value="0">Auto-wipe: Off</option>
+            </select>
+            <button id="btn-clear-vault" class="link-btn danger" type="button">Clear vault</button>
+          </div>
+        </div>
+        <div id="vault-list" class="vault-list"></div>
+      </section>
+
+      <!-- TAB 3: RULES -->
+      <section id="tab-rules" class="panel">
+        <label class="toggle-card">
+          <div>
+            <div class="toggle-title">Auto-Shield Paste</div>
+            <div class="toggle-desc">Mask secrets automatically when pasting into ChatGPT, Claude, Gemini, Perplexity &amp; GitHub. Shortcut: <code>Ctrl+Shift+E</code>.</div>
+          </div>
+          <input type="checkbox" id="toggle-autoshield" />
+        </label>
+        <label class="toggle-card" style="margin-top:6px;border-color:var(--border);">
+          <div>
+            <div class="toggle-title">Team Policy Lock <span class="muted">(Team)</span></div>
+            <div class="toggle-desc">Locks Auto-Shield ON so team members cannot accidentally bypass paste protection.</div>
+          </div>
+          <input type="checkbox" id="toggle-policylock" />
+        </label>
+
+        <div class="section-title">Detection Categories</div>
+        <div id="rules-list" class="rules-list"></div>
+
+        <div class="section-title">Custom Terms (<span id="term-limit-label">0/5</span>)</div>
+        <div class="custom-row">
+          <input id="custom-term-input" type="text" placeholder="e.g. Acme Corp, internal.dev" />
+          <button id="btn-add-term" class="btn small primary" type="button">Add</button>
+        </div>
+        <div id="custom-terms-chips" class="chips"></div>
+
+        <div class="section-title">Custom Regex Rules (ReDoS-checked · Pro)</div>
+        <div class="regex-form">
+          <input id="regex-prefix" type="text" placeholder="PREFIX" maxlength="18" />
+          <input id="regex-pattern" type="text" placeholder="e.g. PRJ-[0-9]{6}" />
+          <button id="btn-add-regex" class="btn small secondary" type="button">Add</button>
+        </div>
+        <div id="regex-status" class="mini-status"></div>
+        <div id="regex-chips" class="chips"></div>
+      </section>
+
+      <!-- TAB 4: PRO / LICENSE / ENCRYPTED BACKUP -->
+      <section id="tab-pro" class="panel">
+        <div class="card">
+          <div class="card-title">EnvGuard Pro &amp; Team</div>
+          <p class="card-desc">Unlimited custom rules, project vaults, ReDoS-safe regex detectors &amp; AES-256-GCM encrypted rulepacks.</p>
+          <div class="buy-row">
+            <a id="buy-pro-mo" class="btn small primary" target="_blank" rel="noopener noreferrer">Pro $12/mo</a>
+            <a id="buy-pro-yr" class="btn small secondary" target="_blank" rel="noopener noreferrer">Pro $99/yr</a>
+            <a id="buy-team-yr" class="btn small secondary" target="_blank" rel="noopener noreferrer">Team $99/yr</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Activate License Key</div>
+          <input id="license-endpoint" type="text" placeholder="License API URL (e.g. https://api.yourdomain.com)" />
+          <div class="custom-row" style="margin-top:6px;">
+            <input id="license-key" type="text" placeholder="EG-PRO-XXXX-XXXX-XXXX" />
+            <button id="btn-activate" class="btn small primary" type="button">Activate</button>
+            <button id="btn-deactivate" class="btn small secondary" type="button" hidden>Remove</button>
+          </div>
+          <div id="license-status" class="mini-status"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Encrypted Backup (AES-256-GCM)</div>
+          <p class="card-desc">Exports config + active vault encrypted locally via PBKDF2-SHA256 (250k rounds).</p>
+          <input id="backup-pass" type="password" placeholder="Passphrase (min 8 characters)" />
+          <div class="actions" style="margin-top:6px;">
+            <button id="btn-export" class="btn small secondary" type="button">Export Encrypted</button>
+            <button id="btn-import-trigger" class="btn small secondary" type="button">Import Encrypted</button>
+          </div>
+          <input id="import-file" type="file" accept=".json" hidden />
+          <div id="backup-status" class="mini-status"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Saved in browser storage only</span>
+      <span id="footer-stats">0 masked · 0 restored</span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
