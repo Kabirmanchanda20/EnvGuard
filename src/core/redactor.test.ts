@@ -74,3 +74,11 @@ test('preserves existing vault tokens across multiple pastes', () => {
   assert.ok(second.redacted.includes('[EMAIL_2]'));
   assert.equal(restoreText(second.redacted, second.vault).restored, 'reply to alice@company.com and bob@company.com');
 });
+
+test('avoids colliding with literal placeholder text already present in input', () => {
+  const raw = 'Literal [[[[EMAIL_1]]]] and real alice@corp.io';
+  const res = redactText(raw);
+  assert.ok(res.redacted.includes('[[[[EMAIL_1]]]]'));
+  assert.ok(res.redacted.includes('[EMAIL_2]'));
+  assert.equal(restoreText(res.redacted, res.vault).restored, raw);
+});

@@ -66,7 +66,8 @@ function getOrCreateToken(
   prefix: string,
   value: string,
   label: string,
-  category: CategoryId
+  category: CategoryId,
+  rawInput: string
 ): string {
   const existing = reverseMap.get(value);
   if (existing) {
@@ -74,7 +75,8 @@ function getOrCreateToken(
     return existing;
   }
   let idx = 1;
-  while (vault[`[${prefix}_${idx}]`]) idx += 1;
+  // Never mint a placeholder token that already literally exists in the raw input (prevents restore collision!)
+  while (vault[`[${prefix}_${idx}]`] || rawInput.includes(`[${prefix}_${idx}]`)) idx += 1;
   const token = `[${prefix}_${idx}]`;
   vault[token] = {
     token,
@@ -215,7 +217,7 @@ export function redactText(
   let result = '';
   let cursor = 0;
   for (const match of accepted) {
-    const token = getOrCreateToken(vault, reverseMap, match.tokenPrefix, match.value, match.label, match.category);
+    const token = getOrCreateToken(vault, reverseMap, match.tokenPrefix, match.value, match.label, match.category, input);
     result += input.slice(cursor, match.start) + token;
     cursor = match.end;
 
