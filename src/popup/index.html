@@ -54,9 +54,10 @@
       <section id="tab-vault" class="panel">
         <div class="vault-switcher">
           <select id="vault-select" aria-label="Active project vault"></select>
-          <input id="new-vault-name" type="text" placeholder="new-client" />
+          <input id="new-vault-name" type="text" placeholder="new-client (Pro)" />
           <button id="btn-add-vault" class="btn small secondary" type="button">Add</button>
         </div>
+        <div id="vault-status" class="mini-status" aria-live="polite" style="margin:-4px 0 8px;"></div>
         <div class="vault-head">
           <span class="muted">Active local session tokens</span>
           <div style="display:flex;align-items:center;gap:8px;">

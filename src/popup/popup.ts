@@ -45,6 +45,7 @@ const vaultCountEl = $('vault-count');
 const vaultListEl = $('vault-list');
 const vaultSelectEl = $<HTMLSelectElement>('vault-select');
 const newVaultInputEl = $<HTMLInputElement>('new-vault-name');
+const vaultStatusEl = $('vault-status');
 const rulesListEl = $('rules-list');
 const termLimitLabelEl = $('term-limit-label');
 const customInputEl = $<HTMLInputElement>('custom-term-input');
@@ -101,6 +102,7 @@ function renderPlanBadge(): void {
   planBadgeEl.textContent = currentLicense.tier.toUpperCase();
   planBadgeEl.classList.toggle('pro', currentLicense.tier !== 'free');
   deactivateBtnEl.hidden = currentLicense.tier === 'free';
+  newVaultInputEl.placeholder = PLAN_LIMITS[currentLicense.tier].allowProjectVaults ? 'new-client' : 'new-client (Pro)';
 }
 
 async function refreshStats(): Promise<void> {
@@ -363,16 +365,20 @@ vaultSelectEl.addEventListener('change', async () => {
 
 $('btn-add-vault').addEventListener('click', async () => {
   if (!PLAN_LIMITS[currentLicense.tier].allowProjectVaults) {
-    setToast('Named project vaults are a Pro feature (see Pro tab).', true);
+    setStatus(vaultStatusEl, 'Named project vaults require Pro ($3/mo). Open the Pro tab to upgrade.', true);
     return;
   }
   const name = newVaultInputEl.value.trim();
-  if (!name) return;
+  if (!name) {
+    setStatus(vaultStatusEl, 'Enter a vault name first.', true);
+    return;
+  }
   activeVaultName = await setActiveVaultName(name);
   allVaults = await loadAllVaults();
   currentVault = await loadVault();
   newVaultInputEl.value = '';
   renderVault();
+  setStatus(vaultStatusEl, `Switched to vault "${activeVaultName}".`);
 });
 
 $('btn-clear-vault').addEventListener('click', async () => {
@@ -382,7 +388,7 @@ $('btn-clear-vault').addEventListener('click', async () => {
   await clearVault();
   renderVault();
   renderLiveChips();
-  setToast(`Vault "${activeVaultName}" wiped.`);
+  setStatus(vaultStatusEl, `Vault "${activeVaultName}" wiped.`);
 });
 
 // Rules handlers
@@ -414,7 +420,8 @@ vaultTtlEl.addEventListener('change', async () => {
   allVaults = await loadAllVaults();
   currentVault = await loadVault();
   renderVault();
-  setToast(
+  setStatus(
+    vaultStatusEl,
     currentConfig.vaultTtlHours > 0
       ? `Vault auto-wipe set to ${currentConfig.vaultTtlHours}h.`
       : 'Vault auto-wipe turned off (manual clear only).'
