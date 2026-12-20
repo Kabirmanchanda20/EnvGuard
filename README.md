@@ -52,7 +52,7 @@ Open [landing/index.html](landing/index.html) directly in any browser (or deploy
 
 ## Monetization Roadmap (India → Global USD via Dodo Payments)
 
-- **Free (\$0):** Built-in detectors + local reversible vault + 5 custom terms
-- **Pro (\$12/mo or \$99/yr):** Unlimited custom terms/regex + Auto-Shield Paste + named project vaults + encrypted rulepack export
-- **Startup Team (\$99/yr, 10 seats):** Shared policy packs + enforced leak-block mode + compliance export
+- **Free (\$0):** Built-in detectors + Auto-Shield + local reversible vault + 5 custom terms
+- **Pro (\$3/mo or \$29/yr):** Student-friendly — unlimited custom terms/regex + named project vaults + AES-256-GCM encrypted backups
+- **Team (\$59/yr, up to 10 seats):** Team Policy Lock + shared policy packs + compliance export
 - **Payment Integration:** Use **Dodo Payments** (Merchant of Record — handles global VAT/sales tax and Indian payouts; avoid Lemon Squeezy due to its March 31, 2027 sunset).
