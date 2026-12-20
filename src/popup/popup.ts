@@ -39,6 +39,9 @@ const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) 
 const planBadgeEl = $('plan-badge');
 const inputEl = $<HTMLTextAreaElement>('input-text');
 const outputEl = $<HTMLTextAreaElement>('output-text');
+const shieldFileInputEl = $<HTMLInputElement>('shield-file-input');
+let lastUploadedFileName = 'envguard-output.txt';
+const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2 MB safety guard
 const liveChipsEl = $('live-chips');
 const toastEl = $('toast');
 const vaultCountEl = $('vault-count');
@@ -297,6 +300,46 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>('.tab')) {
 
 // Shield handlers
 inputEl.addEventListener('input', renderLiveChips);
+
+$('btn-upload-file').addEventListener('click', () => {
+  shieldFileInputEl.click();
+});
+
+shieldFileInputEl.addEventListener('change', async () => {
+  const file = shieldFileInputEl.files?.[0];
+  if (!file) return;
+  try {
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setToast('File too large (max 2 MB for local popup processing).', true);
+      return;
+    }
+    const text = await file.text();
+    inputEl.value = text;
+    lastUploadedFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_') || 'envguard-output.txt';
+    renderLiveChips();
+    setToast(`Loaded "${lastUploadedFileName}" (${text.length} chars) locally.`);
+  } catch {
+    setToast('Could not read file.', true);
+  } finally {
+    shieldFileInputEl.value = '';
+  }
+});
+
+$('btn-download-out').addEventListener('click', () => {
+  if (!outputEl.value) {
+    setToast('Nothing to download yet — click Redact or Restore first.', true);
+    return;
+  }
+  const blob = new Blob([outputEl.value], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `safe-${lastUploadedFileName}`;
+  a.click();
+  URL.revokeObjectURL(url);
+  setToast(`Downloaded safe-${lastUploadedFileName}.`);
+});
+
 $('btn-demo').addEventListener('click', () => {
   inputEl.value = DEMO_SNIPPET;
   if (!currentConfig.customTerms.includes('Acme Corp')) {

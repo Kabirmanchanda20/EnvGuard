@@ -29,10 +29,14 @@
       <!-- TAB 1: SHIELD -->
       <section id="tab-shield" class="panel active">
         <div class="label-row">
-          <label for="input-text">Raw snippet or AI reply</label>
-          <button id="btn-demo" class="link-btn" type="button">Load demo .env</button>
+          <label for="input-text">Raw snippet, file, or AI reply</label>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button id="btn-upload-file" class="link-btn" type="button">Upload file</button>
+            <button id="btn-demo" class="link-btn" type="button">Load demo .env</button>
+          </div>
         </div>
-        <textarea id="input-text" rows="5" placeholder="Paste logs, .env, SQL, or an AI reply containing [TOKEN_1]..."></textarea>
+        <input id="shield-file-input" type="file" accept=".env,.txt,.log,.json,.yml,.yaml,.sql,.csv,.md,.conf,.ini,.xml,.js,.ts,.py" hidden />
+        <textarea id="input-text" rows="5" placeholder="Paste logs, .env, SQL, upload a file, or paste an AI reply with [TOKEN_1]..."></textarea>
 
         <div id="live-chips" class="chips"></div>
 
@@ -43,7 +47,10 @@
 
         <div class="label-row out-label">
           <label for="output-text">Result</label>
-          <button id="btn-copy-out" class="link-btn" type="button">Copy output</button>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button id="btn-download-out" class="link-btn" type="button">Download</button>
+            <button id="btn-copy-out" class="link-btn" type="button">Copy output</button>
+          </div>
         </div>
         <textarea id="output-text" rows="5" readonly placeholder="Safe redacted or restored text appears here..."></textarea>
 
